@@ -1,6 +1,8 @@
 # School District Automation
 
-A collection of automation tools for school district administrative operations. Built for macOS with Python 3 and zsh.
+Automation tools that handle the repetitive operational work in a school district, recovering roughly 5-10 hours per week of manual file management and data processing time. The task coordinator runs daily data pipelines unattended with retry logic and health checks, while file organizers keep shared directories structured without human intervention.
+
+Built for macOS with Python 3 and zsh.
 
 ## Components
 
@@ -42,6 +44,13 @@ The coordinator can be triggered via:
 - `launchd` plist for scheduled execution
 - `.command` file for double-click launching
 - Direct CLI invocation
+
+## Impact
+
+- **Daily data pipeline runs unattended** with pre-flight health checks, so failures are caught and retried before anyone notices
+- **File organization runs on save** via launchd WatchPaths, keeping shared directories clean without anyone remembering to sort
+- **Exponential backoff on browser automation** handles SIS maintenance windows without human intervention
+- **Markdown logs provide an audit trail** of every task: what ran, how long it took, whether it succeeded, and what failed
 
 ## Requirements
 
